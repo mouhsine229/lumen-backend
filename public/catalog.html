@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Catalogue — LUMEN</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  .catalog-hero {
+    background: var(--cream);
+    color: var(--ink);
+    padding: 40px 24px 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .catalog-hero .accent-bar {
+    width: 60px;
+    height: 6px;
+    background: var(--orange);
+    margin: 0 auto 16px;
+  }
+  .catalog-hero h1 { font-size: 24px; margin: 0 0 8px; color: var(--navy); }
+  .catalog-hero p { color: var(--grey); margin: 0; font-size: 13.5px; }
+
+  .catalog-grid {
+    max-width: 900px;
+    margin: 32px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  .product-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(11, 27, 51, 0.04);
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+  }
+  .product-card:hover {
+    box-shadow: 0 8px 20px rgba(11, 27, 51, 0.09);
+    transform: translateY(-2px);
+  }
+
+  .product-photo {
+    height: 120px;
+    background: linear-gradient(135deg, var(--navy), #1c3560);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    position: relative;
+  }
+  .premium-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--orange);
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.4px;
+  }
+
+  .product-body { padding: 16px 18px; }
+  .product-category {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--orange);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .product-name { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+  .product-desc { font-size: 12.5px; color: var(--grey); line-height: 1.5; margin-bottom: 10px; }
+  .product-origin { font-size: 11.5px; color: var(--ink); margin-bottom: 14px; }
+  .product-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .product-actions a { text-decoration: none; }
+  .product-actions button { font-size: 12px; padding: 8px 12px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="mark">LUM<span>EN</span></div>
+    <div class="tag">Cockpit Marque · Confiance · Croissance — NOVATECH</div>
+  </div>
+  <nav>
+    <a href="/cockpit">Cockpit</a>
+    <a href="catalog.html">Catalogue</a>
+    <a href="trace.html">Vitrine de confiance</a>
+    <a href="certificate.html">Certificat</a>
+    <a href="loyalty.html">Fidélité</a>
+  </nav>
+</div>
+
+<div class="catalog-hero">
+  <div class="accent-bar"></div>
+  <h1>Nos produits, du lot à votre table</h1>
+  <p>Chaque produit est relié à sa fiche de traçabilité et, pour la gamme premium, à un message personnalisé.</p>
+</div>
+
+<div class="catalog-grid" id="catalogGrid"></div>
+
+<footer>LUMEN — équipe NOVATECH</footer>
+
+<script src="catalog.js"></script>
+</body>
+</html>

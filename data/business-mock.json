@@ -1,0 +1,23 @@
+{
+  "_note": "Données de démonstration pour le hackathon. À remplacer par une connexion aux vrais systèmes de vente/stock de l'entreprise (voir README, section Passer à l'échelle).",
+  "salesTrend": [
+    { "day": "Lun", "ventes": 42 },
+    { "day": "Mar", "ventes": 55 },
+    { "day": "Mer", "ventes": 48 },
+    { "day": "Jeu", "ventes": 61 },
+    { "day": "Ven", "ventes": 70 },
+    { "day": "Sam", "ventes": 85 },
+    { "day": "Dim", "ventes": 58 }
+  ],
+  "stock": [
+    { "produit": "Poulet entier frais", "niveau": 72, "seuilAlerte": 30 },
+    { "produit": "Découpes de poulet", "niveau": 24, "seuilAlerte": 30 },
+    { "produit": "Poulet fumé", "niveau": 55, "seuilAlerte": 30 }
+  ],
+  "sentiment": {
+    "score": 82,
+    "mentionsPositives": 46,
+    "mentionsNegatives": 6,
+    "tendance": "hausse"
+  }
+}

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LUMEN — Cockpit NOVATECH</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="mark">LUM<span>EN</span></div>
+    <div class="tag">Cockpit Marque · Confiance · Croissance — NOVATECH</div>
+  </div>
+  <nav>
+    <a href="/cockpit">Cockpit</a>
+    <a href="catalog.html">Catalogue</a>
+    <a href="trace.html">Vitrine de confiance</a>
+    <a href="certificate.html">Certificat</a>
+    <a href="loyalty.html">Fidélité</a>
+  </nav>
+</div>
+
+<main>
+  <div class="status-row">
+    <span id="statusDot" class="dot"></span>
+    <span id="statusText">Connexion au backend…</span>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="label">Leads captés</div>
+      <div class="value" id="kpiTotal">—</div>
+      <div class="sub" id="kpiNew">—</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Grossistes</div>
+      <div class="value" id="kpiGrossiste">—</div>
+      <div class="sub">segment prioritaire</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Détaillants</div>
+      <div class="value" id="kpiDetaillant">—</div>
+      <div class="sub">canal de distribution</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Score moyen</div>
+      <div class="value" id="kpiScore">—</div>
+      <div class="sub">qualité du portefeuille</div>
+    </div>
+  </div>
+
+  <div class="panel panel-copilot">
+    <div class="panel-head">
+      <h2>Copilote</h2>
+      <div class="hint">observations calculées en direct sur vos données</div>
+    </div>
+    <div class="panel-body">
+      <ul class="insights-list" id="insightsList"></ul>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>Leads récents</h2>
+      <div class="hint" id="leadsCount">—</div>
+    </div>
+    <div class="panel-body">
+      <table>
+        <thead>
+          <tr>
+            <th>Contact</th>
+            <th>Segment</th>
+            <th>Score</th>
+            <th>Dernier lot</th>
+            <th>Contacts</th>
+            <th>Dernier échange</th>
+          </tr>
+        </thead>
+        <tbody id="leadsBody"></tbody>
+      </table>
+      <div class="empty" id="leadsEmpty" style="display:none;">
+        Aucun lead pour l'instant.
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>Marketing</h2>
+      <div class="hint">répartition réelle des leads par canal d'acquisition</div>
+    </div>
+    <div class="panel-body">
+      <div id="channelList"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>Vue affaires</h2>
+      <div class="hint"><span id="businessBadge">données démo</span></div>
+    </div>
+    <div class="panel-body">
+      <div class="biz-grid">
+        <div class="biz-col">
+          <div class="biz-subtitle">Ventes (unités/jour)</div>
+          <div class="bars" id="salesBars"></div>
+        </div>
+        <div class="biz-col">
+          <div class="biz-subtitle">Stock par produit</div>
+          <div id="stockList"></div>
+        </div>
+        <div class="biz-col">
+          <div class="biz-subtitle">Sentiment de marque</div>
+          <div id="sentimentBox"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>LUMEN — équipe NOVATECH</footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

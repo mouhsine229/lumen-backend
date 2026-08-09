@@ -1,0 +1,11 @@
+# Secrets réels — ne doivent JAMAIS être envoyés sur GitHub (dépôt public).
+# .env.example reste versionné : c'est un modèle vide, pas les vraies valeurs.
+.env
+.env.local
+
+# Données générées à l'exécution — pas du code, pas besoin de les versionner.
+data/db.json
+
+# Fichiers système courants
+.DS_Store
+node_modules/

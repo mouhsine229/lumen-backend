@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vitrine de confiance — LUMEN</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  .trace-hero {
+    background: var(--cream);
+    color: var(--ink);
+    padding: 40px 24px 50px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .trace-hero .accent-bar {
+    width: 60px;
+    height: 6px;
+    background: var(--orange);
+    margin: 0 auto 16px;
+  }
+  .trace-hero .eyebrow {
+    color: var(--orange);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .trace-hero h1 { font-size: 26px; margin: 0 0 8px; color: var(--navy); }
+  .trace-hero p { color: var(--grey); margin: 0; font-size: 14px; }
+  .lookup {
+    max-width: 480px;
+    margin: -28px auto 0;
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgba(11,27,51,0.15);
+    padding: 18px;
+    display: flex;
+    gap: 10px;
+    position: relative;
+  }
+  .lookup input {
+    flex: 1;
+    padding: 11px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  .result { max-width: 620px; margin: 40px auto; padding: 0 20px; }
+  .result-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+  .result-card h2 { margin: 0 0 4px; color: var(--navy); font-size: 20px; }
+  .result-card .muted { color: var(--grey); font-size: 13px; margin-bottom: 18px; }
+  .kv { display: grid; grid-template-columns: 160px 1fr; gap: 8px 12px; font-size: 13.5px; margin-bottom: 20px; }
+  .kv b { color: var(--navy); }
+  .timeline { border-left: 2px solid var(--orange); padding-left: 16px; }
+  .timeline .step { margin-bottom: 14px; }
+  .timeline .step .etape { font-weight: 700; color: var(--navy); font-size: 13.5px; }
+  .timeline .step .meta { font-size: 12px; color: var(--grey); }
+  .ok-badge {
+    display: inline-block;
+    background: #e2f4ea;
+    color: var(--ok);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="mark">LUM<span>EN</span></div>
+    <div class="tag">Cockpit Marque · Confiance · Croissance — NOVATECH</div>
+  </div>
+  <nav>
+    <a href="/cockpit">Cockpit</a>
+    <a href="catalog.html">Catalogue</a>
+    <a href="trace.html">Vitrine de confiance</a>
+    <a href="certificate.html">Certificat</a>
+    <a href="loyalty.html">Fidélité</a>
+  </nav>
+</div>
+
+<div class="trace-hero">
+  <div class="accent-bar"></div>
+  <h1>De l'élevage au rayon, en direct</h1>
+  <p>Renseignez un numéro de lot pour voir sa fiche de traçabilité publique.</p>
+</div>
+
+<div class="lookup">
+  <input type="text" id="lotInput" placeholder="ex. LOT4521" value="LOT4521" />
+  <button id="lookupBtn">Vérifier</button>
+</div>
+
+<div class="result">
+  <div class="result-card" id="resultCard">
+    <div class="muted">Chargement…</div>
+  </div>
+</div>
+
+<footer>LUMEN — équipe NOVATECH</footer>
+
+<script src="trace.js"></script>
+</body>
+</html>

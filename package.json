@@ -1,0 +1,14 @@
+{
+  "name": "lumen-backend",
+  "version": "0.1.0",
+  "description": "Backend du prototype LUMEN — Mission 2, équipe NOVATECH",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "simulate": "node scripts/simulate-whatsapp.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

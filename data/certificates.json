@@ -1,0 +1,14 @@
+{
+  "LOT4521": {
+    "lot": "LOT4521",
+    "fermier": "Barnabé, éleveur — ferme partenaire zone Sud",
+    "message": "Bonjour, ici Barnabé. Ce poulet a été élevé chez nous pendant 6 semaines, en plein respect des normes sanitaires. Nous sommes fiers qu'il arrive jusqu'à votre table. Merci de votre confiance.",
+    "photoDescription": "Portrait du fermier devant son élevage"
+  },
+  "LOT4522": {
+    "lot": "LOT4522",
+    "fermier": "Rachida, responsable qualité — unité de transformation",
+    "message": "Bonjour, je suis Rachida, responsable qualité. Ce lot a passé tous nos contrôles vétérinaires avant conditionnement. Vous pouvez le consommer en toute confiance.",
+    "photoDescription": "Portrait de la responsable qualité en atelier"
+  }
+}

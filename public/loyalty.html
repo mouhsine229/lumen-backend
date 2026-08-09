@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fidélité — LUMEN</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+  .loy-hero {
+    background: var(--cream);
+    color: var(--ink);
+    padding: 40px 24px 50px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .loy-hero .accent-bar {
+    width: 60px;
+    height: 6px;
+    background: var(--orange);
+    margin: 0 auto 16px;
+  }
+  .loy-hero .eyebrow {
+    color: var(--orange);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .loy-hero h1 { font-size: 24px; margin: 0 0 8px; color: var(--navy); }
+  .loy-hero p { color: var(--grey); margin: 0; font-size: 13.5px; }
+
+  .lookup {
+    max-width: 480px;
+    margin: -28px auto 0;
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgba(11,27,51,0.15);
+    padding: 18px;
+    display: flex;
+    gap: 10px;
+  }
+  .lookup input {
+    flex: 1;
+    padding: 11px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 14px;
+  }
+
+  .result { max-width: 480px; margin: 40px auto; padding: 0 20px; }
+  .loy-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    text-align: center;
+  }
+  .tier-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+  }
+  .tier-bronze { background: #f0e0d2; color: #8a5a2c; }
+  .tier-argent { background: #e6e8ec; color: #52585f; }
+  .tier-or { background: #fbe8b8; color: #93700a; }
+
+  .points-value { font-size: 40px; font-weight: 800; color: var(--navy); line-height: 1; }
+  .points-label { font-size: 12px; color: var(--grey); margin-top: 4px; margin-bottom: 20px; }
+
+  .progress {
+    height: 8px;
+    background: var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+  .progress > span { display: block; height: 100%; background: var(--orange); }
+
+  .referral-box {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: left;
+  }
+  .referral-box .label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    color: var(--grey);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .referral-code {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--orange);
+    letter-spacing: 1px;
+  }
+  .referral-box .hint { font-size: 12px; color: var(--grey); margin-top: 6px; }
+  .referred-count { margin-top: 10px; font-size: 13px; color: var(--ink); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="mark">LUM<span>EN</span></div>
+    <div class="tag">Cockpit Marque · Confiance · Croissance — NOVATECH</div>
+  </div>
+  <nav>
+    <a href="/cockpit">Cockpit</a>
+    <a href="catalog.html">Catalogue</a>
+    <a href="trace.html">Vitrine de confiance</a>
+    <a href="certificate.html">Certificat</a>
+    <a href="loyalty.html">Fidélité</a>
+  </nav>
+</div>
+
+<div class="loy-hero">
+  <div class="accent-bar"></div>
+  <h1>Vos points, votre code de parrainage</h1>
+  <p>Renseignez le numéro utilisé sur WhatsApp pour voir votre statut.</p>
+</div>
+
+<div class="lookup">
+  <input type="text" id="phoneInput" placeholder="ex. 22990000001" value="22990000001" />
+  <button id="checkBtn">Voir mon statut</button>
+</div>
+
+<div class="result">
+  <div class="loy-card" id="resultCard">
+    <div class="muted">Chargement…</div>
+  </div>
+</div>
+
+<footer>LUMEN — équipe NOVATECH</footer>
+
+<script src="loyalty.js"></script>
+</body>
+</html>

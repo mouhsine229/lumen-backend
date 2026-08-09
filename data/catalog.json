@@ -1,0 +1,18 @@
+[
+  {
+    "lot": "LOT4521",
+    "produit": "Poulet entier frais",
+    "categorie": "Volaille entière",
+    "description": "Poulet fermier élevé en plein air, prêt à cuire. Idéal pour un repas familial du dimanche.",
+    "aPartirDe": "Ferme partenaire — zone Sud",
+    "premium": true
+  },
+  {
+    "lot": "LOT4522",
+    "produit": "Découpes de poulet",
+    "categorie": "Découpes",
+    "description": "Cuisses et ailes précoupées, conditionnées sous atmosphère protectrice. Prêt pour la cuisson.",
+    "aPartirDe": "Ferme partenaire — zone Nord",
+    "premium": false
+  }
+]

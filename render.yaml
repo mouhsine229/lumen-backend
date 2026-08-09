@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: lumen-backend
+    env: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.js
+    envVars:
+      - key: VERIFY_TOKEN
+        value: lumen_verify_token
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_ID
+        sync: false
+      - key: COCKPIT_USER
+        sync: false
+      - key: COCKPIT_PASSWORD
+        sync: false
+    # Note : le plan "free" n'a pas de disque persistant. data/db.json est
+    # donc réinitialisé à chaque redéploiement ou redémarrage du service
+    # (le service gratuit s'endort aussi après 15 min d'inactivité).
+    # Pour une vraie persistance, passer sur un plan payant avec un disque
+    # (section "disk" ci-dessous) ou migrer vers une vraie base de données
+    # (voir README.md, section "Passer à l'échelle").
+    #
+    # disk:
+    #   name: lumen-data
+    #   mountPath: /opt/render/project/src/data
+    #   sizeGB: 1

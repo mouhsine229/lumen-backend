@@ -1,0 +1,30 @@
+{
+  "LOT4521": {
+    "lot": "LOT4521",
+    "produit": "Poulet entier frais",
+    "dateProduction": "2026-07-28",
+    "dateAbattage": "2026-07-29",
+    "origine": "Ferme partenaire — zone Sud",
+    "controleQualite": "Conforme — contrôle vétérinaire du 2026-07-29",
+    "parcours": [
+      { "etape": "Élevage", "date": "2026-06-10", "lieu": "Ferme partenaire" },
+      { "etape": "Abattage", "date": "2026-07-29", "lieu": "Unité de transformation" },
+      { "etape": "Conditionnement", "date": "2026-07-29", "lieu": "Unité de transformation" },
+      { "etape": "Distribution", "date": "2026-07-30", "lieu": "Sous-région" }
+    ]
+  },
+  "LOT4522": {
+    "lot": "LOT4522",
+    "produit": "Découpes de poulet",
+    "dateProduction": "2026-07-29",
+    "dateAbattage": "2026-07-30",
+    "origine": "Ferme partenaire — zone Nord",
+    "controleQualite": "Conforme — contrôle vétérinaire du 2026-07-30",
+    "parcours": [
+      { "etape": "Élevage", "date": "2026-06-14", "lieu": "Ferme partenaire" },
+      { "etape": "Abattage", "date": "2026-07-30", "lieu": "Unité de transformation" },
+      { "etape": "Conditionnement", "date": "2026-07-30", "lieu": "Unité de transformation" },
+      { "etape": "Distribution", "date": "2026-07-31", "lieu": "Sous-région" }
+    ]
+  }
+}
