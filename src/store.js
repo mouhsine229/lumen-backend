@@ -137,6 +137,37 @@ function getLoyalty(phone) {
   };
 }
 
+/** Masque un numéro de téléphone pour un affichage public (garde les 3 derniers chiffres). */
+function maskPhone(phone) {
+  if (!phone || phone.length < 4) return phone;
+  return phone.slice(0, -4).replace(/./g, "•") + phone.slice(-4);
+}
+
+/**
+ * Espace personnel d'un client, accessible via son lien unique
+ * (/my/<referralCode>). Le code lui-même sert de clé d'accès — quiconque
+ * le possède peut voir cet espace, exactement comme un lien de partage
+ * classique. Le téléphone est masqué par précaution.
+ */
+function getPersonalSpace(referralCode) {
+  const lead = getLeadByReferralCode(referralCode);
+  if (!lead) return null;
+  const db = readDb();
+  const referredCount = db.leads.filter((l) => l.referredBy === lead.phone).length;
+
+  return {
+    name: lead.name,
+    phoneMasked: maskPhone(lead.phone),
+    segment: lead.segment,
+    points: lead.points || 0,
+    tier: lead.tier || computeTier(lead.points || 0),
+    referralCode: lead.referralCode,
+    referredCount,
+    lastLotScanned: lead.lastLotScanned || null,
+    memberSince: lead.createdAt,
+  };
+}
+
 function listLeads({ segment } = {}) {
   const db = readDb();
   let leads = db.leads;
@@ -194,6 +225,7 @@ module.exports = {
   getStats,
   getChannelStats,
   getLoyalty,
+  getPersonalSpace,
   getLeadByReferralCode,
   readDb,
   writeDb,

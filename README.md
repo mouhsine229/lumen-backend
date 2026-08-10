@@ -19,6 +19,12 @@ plutôt que des chiffres inventés.
 - **Catalogue produits public** — relie enfin traçabilité, certificat et
   fidélité en un seul parcours client au lieu de trois pages isolées.
 
+Une quatrième chose, orthogonale aux modules : **chaque client a son propre
+lien** (`/my/<son-code>`), envoyé automatiquement dans la réponse WhatsApp.
+Il n'a plus besoin de retaper son numéro sur une page partagée — l'admin
+(vous) a sa page séparée et protégée (`/cockpit`), chaque client a la
+sienne, propre à lui.
+
 Zéro dépendance à installer : uniquement Node.js (>= 18).
 
 ## Démarrer
@@ -73,6 +79,7 @@ Déroulé conseillé pour la présentation :
 |---|---|---|
 | GET | `/` | Redirige vers `/trace.html` (rien d'interne à la racine) |
 | GET | `/cockpit` | Cockpit (protégé, voir "Protection du cockpit") |
+| GET | `/my/:code` | Espace personnel du client, lien unique propre à chacun |
 | GET | `/catalog.html` | Catalogue produits public — relie traçabilité, certificat et fidélité |
 | GET | `/trace.html` | Vitrine de confiance publique |
 | GET | `/certificate.html?lot=` | Certificat de Confiance (Module 5) |
@@ -89,6 +96,7 @@ Déroulé conseillé pour la présentation :
 | GET | `/api/trace/:lot` | Données de traçabilité publique d'un lot |
 | GET | `/api/certificate/:lot?name=` | Message personnalisé du Certificat de Confiance |
 | GET | `/api/loyalty/:phone` | Points, palier et code de parrainage d'un client |
+| GET | `/api/my/:code` | Espace personnel complet via le lien unique du client |
 | GET | `/health` | Vérifie que le service tourne |
 
 **Note sur `/api/business`** : les chiffres de ventes/stock/sentiment sont
@@ -158,10 +166,12 @@ projet en ligne ; pas pour un usage réel — voir "Passer à l'échelle".
 
 **4. Déployer et déclarer le webhook**
 - Déployer sur Render (voir section dédiée plus haut) pour obtenir une URL
-  publique en HTTPS, ex: `https://lumen-backend.onrender.com`.
+  publique en HTTPS, ex: `https://lumen-backend-ocdv.onrender.com`.
 - Sur Render, ajouter les mêmes variables (`WHATSAPP_TOKEN`,
   `WHATSAPP_PHONE_ID`, `VERIFY_TOKEN`) dans l'onglet "Environment" du
-  service.
+  service, **plus `PUBLIC_BASE_URL`** avec cette même URL Render (sans `/`
+  à la fin) — sans elle, le lien personnel envoyé aux clients ne peut pas
+  être construit et cette partie du message est simplement omise.
 - Retour dans Meta for Developers → "WhatsApp" → "Configuration" :
   - Callback URL : `https://<votre-url-render>.onrender.com/webhook/whatsapp`
   - Verify token : exactement le même que `VERIFY_TOKEN`
@@ -225,9 +235,10 @@ lumen-backend/
 │   ├── trace.html                # page publique de traçabilité
 │   ├── certificate.html          # Certificat de Confiance (message vocal personnalisé)
 │   ├── loyalty.html              # espace fidélité / parrainage client
+│   ├── my.html                    # espace personnel via lien unique (/my/CODE)
 │   ├── style.css
 │   ├── robots.txt
-│   └── app.js / trace.js / certificate.js / loyalty.js / catalog.js
+│   └── app.js / trace.js / certificate.js / loyalty.js / catalog.js / my.js
 ├── scripts/
 │   └── simulate-whatsapp.js    # envoie un message de test au vrai webhook (utile avant une démo)
 ├── data/

@@ -21,7 +21,7 @@ const { getCertificate } = require("./src/routes/certificate");
 const { getBusinessSnapshot } = require("./src/routes/business");
 const { getCatalog } = require("./src/routes/catalog");
 const { buildInsights } = require("./src/routes/insights");
-const { upsertLead, listLeads, getStats, getChannelStats, getLoyalty } = require("./src/store");
+const { upsertLead, listLeads, getStats, getChannelStats, getLoyalty, getPersonalSpace } = require("./src/store");
 const { isAuthorized, requireAuth } = require("./src/auth");
 
 const PORT = process.env.PORT || 3000;
@@ -91,6 +91,16 @@ const server = http.createServer(async (req, res) => {
   if (pathname === "/" && req.method === "GET") {
     res.writeHead(302, { Location: "/trace.html" });
     return res.end();
+  }
+
+  // --- Espace personnel du client : un lien unique par personne, propre à
+  //     chacun (ex: /my/LUM-0001AB), distinct de la page fidélité générique. ---
+  if (pathname.startsWith("/my/") && req.method === "GET") {
+    const filePath = path.join(PUBLIC_DIR, "my.html");
+    if (fs.existsSync(filePath)) {
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      return fs.createReadStream(filePath).pipe(res);
+    }
   }
 
   // --- Protection du cockpit interne (pas les pages/API destinées aux clients) ---
@@ -169,12 +179,20 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, cert);
     }
 
-    // --- Fidélité / parrainage (module Croissance) ---
+    // --- Fidélité / parrainage (module Croissance) — recherche manuelle par numéro ---
     if (pathname.startsWith("/api/loyalty/") && req.method === "GET") {
       const phone = pathname.split("/api/loyalty/")[1];
       const loyalty = getLoyalty(decodeURIComponent(phone));
       if (!loyalty) return sendJson(res, 404, { error: "Aucun profil pour ce numéro" });
       return sendJson(res, 200, loyalty);
+    }
+
+    // --- Espace personnel via lien unique (/my/CODE) ---
+    if (pathname.startsWith("/api/my/") && req.method === "GET") {
+      const code = decodeURIComponent(pathname.split("/api/my/")[1]);
+      const space = getPersonalSpace(code);
+      if (!space) return sendJson(res, 404, { error: "Lien invalide" });
+      return sendJson(res, 200, space);
     }
 
     // --- Santé du service ---

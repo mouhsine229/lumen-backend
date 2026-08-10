@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mon espace — LUMEN</title>
+<link rel="stylesheet" href="/style.css" />
+<style>
+  .my-hero {
+    background: var(--cream);
+    color: var(--ink);
+    padding: 40px 24px 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .my-hero .accent-bar {
+    width: 60px;
+    height: 6px;
+    background: var(--orange);
+    margin: 0 auto 16px;
+  }
+  .my-hero h1 { font-size: 24px; margin: 0 0 6px; color: var(--navy); }
+  .my-hero p { color: var(--grey); margin: 0; font-size: 13.5px; }
+
+  .my-card {
+    max-width: 480px;
+    margin: -28px auto 0;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 6px 18px rgba(11,27,51,0.08);
+    padding: 24px;
+    text-align: center;
+  }
+  .tier-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+  }
+  .tier-bronze { background: #f0e0d2; color: #8a5a2c; }
+  .tier-argent { background: #e6e8ec; color: #52585f; }
+  .tier-or { background: #fbe8b8; color: #93700a; }
+
+  .points-value { font-size: 40px; font-weight: 800; color: var(--navy); line-height: 1; }
+  .points-label { font-size: 12px; color: var(--grey); margin-top: 4px; margin-bottom: 20px; }
+
+  .progress {
+    height: 8px;
+    background: var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+  .progress > span { display: block; height: 100%; background: var(--orange); }
+
+  .referral-box {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: left;
+    margin-bottom: 14px;
+  }
+  .referral-box .label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    color: var(--grey);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .referral-code {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--orange);
+    letter-spacing: 1px;
+  }
+  .referral-box .hint { font-size: 12px; color: var(--grey); margin-top: 6px; }
+  .referred-count { margin-top: 10px; font-size: 13px; color: var(--ink); }
+
+  .lot-box {
+    text-align: left;
+    font-size: 13px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin-bottom: 6px;
+  }
+  .lot-box a { color: var(--navy); font-weight: 700; }
+  .member-since { font-size: 11px; color: var(--grey); margin-top: 16px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="mark">LUM<span>EN</span></div>
+    <div class="tag">Cockpit Marque · Confiance · Croissance — NOVATECH</div>
+  </div>
+  <nav>
+    <a href="/cockpit">Cockpit</a>
+    <a href="/catalog.html">Catalogue</a>
+    <a href="/trace.html">Vitrine de confiance</a>
+    <a href="/certificate.html">Certificat</a>
+  </nav>
+</div>
+
+<div class="my-hero">
+  <div class="accent-bar"></div>
+  <h1>Votre espace personnel</h1>
+  <p>Ce lien est le vôtre — gardez-le pour retrouver vos points à tout moment.</p>
+</div>
+
+<div class="my-card" id="myCard">
+  <div class="muted">Chargement…</div>
+</div>
+
+<footer>LUMEN — équipe NOVATECH</footer>
+
+<script src="/my.js"></script>
+</body>
+</html>

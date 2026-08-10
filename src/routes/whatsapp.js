@@ -20,6 +20,10 @@ const { upsertLead } = require("../store");
 const VERIFY_TOKEN = process.env.VERIFY_TOKEN || "lumen_verify_token";
 const WHATSAPP_TOKEN = process.env.WHATSAPP_TOKEN || null;
 const WHATSAPP_PHONE_ID = process.env.WHATSAPP_PHONE_ID || null;
+// URL publique du site, pour construire le lien personnel envoyé au client
+// (ex: https://lumen-backend-ocdv.onrender.com). En local, reste vide et le
+// lien est simplement omis du message (pas d'URL publique à donner).
+const PUBLIC_BASE_URL = (process.env.PUBLIC_BASE_URL || "").replace(/\/$/, "");
 
 /**
  * GET /webhook/whatsapp
@@ -135,9 +139,12 @@ async function sendAutoReply(phone, lead) {
   const base =
     `Merci ${lead.name || ""} ! Votre demande est enregistrée. ` +
     `Un conseiller ${lead.segment === "particulier" ? "" : "commercial "}vous recontacte sous peu.`;
-  const loyalty =
-    ` Vous cumulez ${lead.points} points (palier ${lead.tier}). ` +
-    `Partagez votre code ${lead.referralCode} : vos filleuls et vous gagnez des points.`;
+
+  const personalLink = PUBLIC_BASE_URL ? `${PUBLIC_BASE_URL}/my/${lead.referralCode}` : null;
+  const loyalty = personalLink
+    ? ` Vous cumulez ${lead.points} points (palier ${lead.tier}). Votre espace personnel : ${personalLink}`
+    : ` Vous cumulez ${lead.points} points (palier ${lead.tier}). ` +
+      `Partagez votre code ${lead.referralCode} : vos filleuls et vous gagnez des points.`;
   const message = base + loyalty;
 
   if (!WHATSAPP_TOKEN || !WHATSAPP_PHONE_ID) {

@@ -32,6 +32,9 @@ async function check() {
         <div class="hint">Partagez-le sur WhatsApp : vous et votre filleul gagnez chacun 50 points.</div>
         <div class="referred-count">${d.referredCount} filleul${d.referredCount > 1 ? "s" : ""} déjà parrainé${d.referredCount > 1 ? "s" : ""}</div>
       </div>
+      <div style="text-align:center;margin-top:14px;">
+        <a href="/my/${encodeURIComponent(d.referralCode)}"><button class="secondary">Ouvrir mon espace personnel</button></a>
+      </div>
     `;
   } catch (e) {
     card.innerHTML = `<div class="muted">Backend injoignable — lancez : node server.js</div>`;

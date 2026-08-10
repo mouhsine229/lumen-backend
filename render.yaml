@@ -6,6 +6,8 @@ services:
     buildCommand: ""
     startCommand: node server.js
     envVars:
+      - key: PUBLIC_BASE_URL
+        sync: false
       - key: VERIFY_TOKEN
         value: lumen_verify_token
       - key: WHATSAPP_TOKEN
