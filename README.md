@@ -80,6 +80,7 @@ Déroulé conseillé pour la présentation :
 | GET | `/` | Redirige vers `/trace.html` (rien d'interne à la racine) |
 | GET | `/cockpit` | Cockpit (protégé, voir "Protection du cockpit") |
 | GET | `/my/:code` | Espace personnel du client, lien unique propre à chacun |
+| GET | `/qrcodes.html` | Générateur de QR codes à imprimer (protégé, outil interne) |
 | GET | `/catalog.html` | Catalogue produits public — relie traçabilité, certificat et fidélité |
 | GET | `/trace.html` | Vitrine de confiance publique |
 | GET | `/certificate.html?lot=` | Certificat de Confiance (Module 5) |
@@ -135,6 +136,25 @@ persistant. `data/db.json` est donc réinitialisé à chaque redéploiement ou
 redémarrage du service, et le service s'endort après 15 minutes d'inactivité
 (premier chargement plus lent après une pause). Suffisant pour montrer le
 projet en ligne ; pas pour un usage réel — voir "Passer à l'échelle".
+
+## Générer les QR codes à imprimer
+
+Ouvrir `/qrcodes.html` (protégé, dans le menu du cockpit). Deux types de codes :
+
+- **QR "message pré-rempli"** — à imprimer sur les emballages. Scanné, il ouvre
+  WhatsApp avec un message déjà écrit (ex: `GROS-LOT4521`), qui déclenche la
+  capture automatique du lead à l'envoi.
+- **QR "lien direct"** — pour renvoyer vers une page précise du site
+  (catalogue, traçabilité d'un lot précis...).
+
+**Important, à savoir avant la démo** : tant que le compte WhatsApp est en
+mode test (numéro fourni par Meta, avant validation officielle), **seuls les
+numéros ajoutés dans la liste "destinataires" de Meta peuvent envoyer un
+message et obtenir une réponse** — 5 numéros maximum. Si vous voulez qu'un
+membre du jury scanne un code et écrive réellement pendant la présentation,
+son numéro doit être ajouté à cette liste à l'avance (Meta for Developers →
+WhatsApp → API Setup → "Manage phone number list"). Sinon, faites la
+démonstration avec votre propre numéro, déjà ajouté.
 
 ## Brancher un vrai compte WhatsApp Business
 
@@ -236,9 +256,10 @@ lumen-backend/
 │   ├── certificate.html          # Certificat de Confiance (message vocal personnalisé)
 │   ├── loyalty.html              # espace fidélité / parrainage client
 │   ├── my.html                    # espace personnel via lien unique (/my/CODE)
+│   ├── qrcodes.html               # générateur de QR codes à imprimer (protégé)
 │   ├── style.css
 │   ├── robots.txt
-│   └── app.js / trace.js / certificate.js / loyalty.js / catalog.js / my.js
+│   └── app.js / trace.js / certificate.js / loyalty.js / catalog.js / my.js / qrcodes.js
 ├── scripts/
 │   └── simulate-whatsapp.js    # envoie un message de test au vrai webhook (utile avant une démo)
 ├── data/

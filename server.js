@@ -104,7 +104,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   // --- Protection du cockpit interne (pas les pages/API destinées aux clients) ---
-  const COCKPIT_PATHS = ["/cockpit", "/cockpit.html", "/app.js", "/api/leads", "/api/stats", "/api/business", "/api/marketing", "/api/insights"];
+  const COCKPIT_PATHS = ["/cockpit", "/cockpit.html", "/app.js", "/qrcodes.html", "/qrcodes.js", "/api/leads", "/api/stats", "/api/business", "/api/marketing", "/api/insights"];
   if (COCKPIT_PATHS.includes(pathname) && !isAuthorized(req)) {
     return requireAuth(res);
   }

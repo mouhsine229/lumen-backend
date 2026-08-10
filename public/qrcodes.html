@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>QR codes — LUMEN</title>
+<link rel="stylesheet" href="/style.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  .qr-hero {
+    background: var(--cream);
+    padding: 32px 24px 28px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .qr-hero .accent-bar { width: 60px; height: 6px; background: var(--orange); margin: 0 auto 14px; }
+  .qr-hero h1 { font-size: 22px; margin: 0 0 6px; color: var(--navy); }
+  .qr-hero p { color: var(--grey); margin: 0; font-size: 13px; }
+
+  .qr-wrap { max-width: 640px; margin: 28px auto; padding: 0 20px; }
+
+  .qr-panel {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .qr-panel h2 { font-size: 15px; color: var(--navy); margin: 0 0 14px; }
+
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .field label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--grey);
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .field input, .field select {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: inherit;
+  }
+
+  .preset-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .preset-btn {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .preset-btn:hover { border-color: var(--orange); }
+
+  .qr-output {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  #qrcodeBox { background: white; padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+  .qr-link-preview {
+    flex: 1;
+    min-width: 220px;
+    font-size: 12px;
+    color: var(--grey);
+    word-break: break-all;
+    font-family: ui-monospace, monospace;
+    background: var(--cream);
+    padding: 10px 12px;
+    border-radius: 6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="mark">LUM<span>EN</span></div>
+    <div class="tag">Cockpit Marque · Confiance · Croissance — NOVATECH</div>
+  </div>
+  <nav>
+    <a href="/cockpit">Cockpit</a>
+    <a href="/qrcodes.html">QR codes</a>
+    <a href="/catalog.html">Catalogue</a>
+    <a href="/trace.html">Vitrine de confiance</a>
+  </nav>
+</div>
+
+<div class="qr-hero">
+  <div class="accent-bar"></div>
+  <h1>Générateur de QR codes</h1>
+  <p>À imprimer sur les emballages, affiches ou le dossier de présentation.</p>
+</div>
+
+<div class="qr-wrap">
+  <div class="qr-panel">
+    <h2>Modèles prêts à l'emploi</h2>
+    <div class="preset-grid" id="presetGrid"></div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>Numéro WhatsApp (sans + ni espaces)</label>
+        <input type="text" id="waNumber" placeholder="15556702497" />
+      </div>
+      <div class="field">
+        <label>Message pré-rempli</label>
+        <input type="text" id="waText" placeholder="GROS-LOT4521" />
+      </div>
+    </div>
+    <button id="genWaBtn">Générer ce QR code</button>
+  </div>
+
+  <div class="qr-panel">
+    <h2>Ou un lien direct vers une page du site</h2>
+    <div class="field-row">
+      <div class="field" style="grid-column: 1 / -1;">
+        <label>URL complète</label>
+        <input type="text" id="directUrl" placeholder="https://votre-site.onrender.com/catalog.html" />
+      </div>
+    </div>
+    <button id="genUrlBtn">Générer ce QR code</button>
+  </div>
+
+  <div class="qr-panel">
+    <h2>Résultat</h2>
+    <div class="qr-output">
+      <div id="qrcodeBox"></div>
+      <div class="qr-link-preview" id="linkPreview">Choisissez un modèle ou générez un lien ci-dessus.</div>
+    </div>
+    <div style="margin-top:14px;">
+      <button id="downloadBtn" class="secondary" disabled>Télécharger en PNG</button>
+    </div>
+  </div>
+</div>
+
+<footer>LUMEN — équipe NOVATECH</footer>
+
+<script src="/qrcodes.js"></script>
+</body>
+</html>
